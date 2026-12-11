@@ -1,0 +1,17 @@
+---
+layout: default
+---
+
+<main class="fullscreen-page">
+  <h1 class="fullscreen-title">
+    {{ page.title }}
+  </h1>
+  {% if page.image %}
+    <div class="featured-image">
+      <img src="{{ '/assets/img/' | append: page.image | relative_url }}" alt="{{ page.title | escape }}">
+    </div>
+  {% endif %}
+  <article class="fullscreen-content">
+    {{ content }}
+  </article>
+</main>

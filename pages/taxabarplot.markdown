@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: fullscreen
 title: Taxa Bar Plot shiny app
 permalink: /taxabarplot/
 ---

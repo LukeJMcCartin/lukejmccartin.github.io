@@ -7,9 +7,9 @@ disqus:
 google-ID: ''
 
 menu:
-- {name: 'Bioinformatics Tutorials', url: 'tutorials'}
+- {name: '28S eDNA Reference Database', url: 'referencedatabase'}
 - {name: 'eDNA Taxa Barplot', url: 'taxabarplot'}
-- {name: 'Coral 28S Reference Database', url: 'referencedatabase'}
+- {name: 'Bioinformatics Tutorials', url: 'tutorials'}
 
 # Available social icons are powered by Font Awesome, so you can use any icon that they offer
 social:
