@@ -27,7 +27,7 @@ You can use the reference database by conducting a BLAST search and assigning ta
 For the time being, the blast search should be run in the command line and the output must follow a strict tab-delimited format for it to work with the shiny app. Run a BLAST search on your computer using the following command from within the unzipped directory that you downloaded.
 
 ```bash
-blast blastn -db ./blast_database/28S_GenBank_20261208 -query $file_path -outfmt "6 qseqid qlen sseqid slen length qcovs pident evalue" -max_target_seqs 10 -max_hsps 1 -out blast_results.txt
+blast blastn -db ./blast_database/28S_GenBank_20261208 -query ./YOUR_FILE_WITH_ASVS.fasta -outfmt "6 qseqid qlen sseqid slen length qcovs pident evalue" -max_target_seqs 10 -max_hsps 1 -out blast_results.txt
 ```
 
 To analyze the BLAST results and assign taxonomy to your 28S barcodes, the shiny app requires two inputs.
