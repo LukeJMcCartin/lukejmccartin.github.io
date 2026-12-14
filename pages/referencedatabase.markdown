@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: fullscreen
 title: 28S eDNA Reference Database
 permalink: /referencedatabase/
 ---
