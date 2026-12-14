@@ -4,7 +4,7 @@ title: 28S eDNA Reference Database
 permalink: /referencedatabase/
 ---
 
-This page contains the most up-to-date version of a curated 28S eDNA reference database that accompanies the [PCR primers](https://doi.org/10.7717/peerj.18607) I designed for metabarcoding the 28S gene in anthozoan corals (stony corals, black corals, and octocorals). The utility of this primer set has also been demonstrated for [ctenophores and medusozoans](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2025.1535149/full) and calcareous sponges. 
+This page contains information regarding the most up-to-date version of a curated 28S eDNA reference database that accompanies the [PCR primers](https://doi.org/10.7717/peerj.18607) I designed for metabarcoding the 28S gene in anthozoan corals (stony corals, black corals, and octocorals). The utility of this primer set has also been demonstrated for [ctenophores and medusozoans](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2025.1535149/full) and calcareous sponges. 
 
 ![28S eDNA Primers]({{ '/assets/img/primers.png' | relative_url }})
 
@@ -20,38 +20,25 @@ The GitHub repository contains a number of useful resources to use the reference
 - a BLAST database with the most updated version of the reference database
 - bash and R scripts to assign taxonomy using the database and BLAST. 
 
-All of these files are available for download together. 
+The reference database is available for <a href="{{ '/assets/edna_reference_database_20261210.zip' | relative_url }}" download>download here</a>. 
 
-To use the reference database and scripts, <a href="{{ '/assets/reference_database.zip' | relative_url }}" download>download</a> the zipped folder, unzip it, and run the bash scripts in that folder using a terminal. 
+You can use the reference database by conducting a BLAST search and assigning taxonomy based on the BLAST results using the R shiny app below. 
 
-A test dataset of representative sequences from an eDNA study is included so you can see the .fasta format required. 
-
-The bash and R scripts also require a number of dependencies. For now, these dependencies are rather strict and must be installed in a specific way.
-
-First, you'll need to have [mamba](https://mamba.readthedocs.io/en/latest/user_guide/mamba.html) installed on your computer, and you'll need to make an environment with [blast](https://anaconda.org/channels/bioconda/packages/blast/overview) installed. If you already have conda or mamba installed, you can create the blast environment like this.
+For the time being, the blast search should be run in the command line and the output must follow a strict tab-delimited format for it to work with the shiny app. Run a BLAST search on your computer using the following command from within the unzipped directory that you downloaded.
 
 ```bash
-mamba create -n blast_env -c conda-forge -c bioconda blast
+blast blastn -db ./blast_database/28S_GenBank_20261208 -query $file_path -outfmt "6 qseqid qlen sseqid slen length qcovs pident evalue" -max_target_seqs 10 -max_hsps 1 -out blast_results.txt
 ```
 
-If you don't have mamba installed yet, I'd suggest you install mamba following the [instructions online](https://mamba.readthedocs.io/en/latest/installation/mamba-installation.html), and then you should be able to create the environment.
+To analyze the BLAST results and assign taxonomy to your 28S barcodes, the shiny app requires two inputs.
 
-You also need to have R installed on your computer. You can install the latest version of R following the [instructions online](https://www.r-project.org/). Once you've downloaded R, you will also need to download the R packages 'tidyverse', 'taxize', and 'robis'. Installing R packages is explained [here](https://www.r-bloggers.com/2010/11/installing-r-packages/) and involves using the command install.packages("your_package").
+First, your BLAST results, which you are prompted to upload in the app.
 
-Once you have the BLAST environment, R, and the R packages installed, the script should run. The script is run in a terminal using the following command from the directory you downloaded.
+Second, you must provide the [ISO Sea Area](https://www.marineregions.org/gazetteer.php?p=browser) where your samples were taken. Currently, only a single region can be provided, and the input must be typed exactly and is case sensitive. Examples include the "Caribbean Sea" and the "Gulf of Mexico". Any region in the gazetteer that is labled as the "IHO Sea Area" will work.
 
-```bash
+This input is required by the robis package which checks the [Ocean Biodiversity Information System](https://obis.org/) for records of each family, genus, and species detected in your sample for the region where you collected the sample.
 
-bash BLAST_taxonomic_classification_20261210.sh
-
-```
-
-Once you run the script, you will be prompted twice. 
-
-First, you will enter the path of your file that contains your eDNA OTUs or ASVs in .fasta format. For testing, the path is ./PR_rep-seqs_test.fasta.
-
-Second, you will be asked to provide the [ISO Sea Area](https://www.marineregions.org/gazetteer.php?p=browser) where your samples were taken. Currently, only a single region can be provided. 
-
-This input is required by the robis package which checks the [Ocean Biodiversity Information System](https://obis.org/) for records of each family, genus, and species detected in your sample for the region where you collected the sample. For the example, this region is Caribbean Sea. 
-
-Once you get the script to run, it should create two files: 1) all of the top BLAST hits for each ASV/OTU sequence and 2) a shared taxonomy table based on those BLAST hits with flags for whether or not that taxonomic assignment has been recorded in your region of interest.
+<iframe src="https://lukemccartin.shinyapps.io/blasttopshared/" 
+        style="border: none; width: 100%; height: 800px;" 
+        allowfullscreen>
+</iframe>
